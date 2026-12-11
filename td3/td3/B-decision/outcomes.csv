@@ -1,0 +1,361 @@
+scenario,configuration,case_id,family,value,reference,outcome,note
+day,1. GPT-OSS-20B alone,C01,F1,792800,792800,right,
+day,1. GPT-OSS-20B alone,C02,F2,0,590320,wrong,
+day,1. GPT-OSS-20B alone,C03,F3,936350,936350,right,
+day,1. GPT-OSS-20B alone,C04,F1,2826250,2826250,right,
+day,1. GPT-OSS-20B alone,C05,F1,38480,38480,right,
+day,1. GPT-OSS-20B alone,C06,F1,0,0,right,
+day,1. GPT-OSS-20B alone,C07,F1,13970,13970,right,
+day,1. GPT-OSS-20B alone,C08,F2,605580,605580,right,
+day,1. GPT-OSS-20B alone,C09,F2,487980,487980,right,
+day,1. GPT-OSS-20B alone,C10,F2b,558980,558980,right,
+day,1. GPT-OSS-20B alone,C11,F2,322160,446690,wrong,
+day,1. GPT-OSS-20B alone,C12,F3,1666490,1666490,right,
+day,1. GPT-OSS-20B alone,C13,F3,107740,107740,right,
+day,1. GPT-OSS-20B alone,C14,F3,0,0,right,
+day,1. GPT-OSS-20B alone,C15,F1+F2,168680,168680,right,
+day,1. GPT-OSS-20B alone,C16,F2+F3,376740,376740,right,
+day,1. GPT-OSS-20B alone,C17,F1+F2+F3,258180,258180,right,
+day,1. GPT-OSS-20B alone,C18,F1+F2b,62480,62480,right,
+day,1. GPT-OSS-20B alone,C19,F1+F2+F3,1990,1990,right,
+day,1. GPT-OSS-20B alone,C20,F1,1106090,1106090,right,
+day,2. GPT-OSS-120B alone,C01,F1,792800,792800,right,
+day,2. GPT-OSS-120B alone,C02,F2,590320,590320,right,
+day,2. GPT-OSS-120B alone,C03,F3,936350,936350,right,
+day,2. GPT-OSS-120B alone,C04,F1,2826250,2826250,right,
+day,2. GPT-OSS-120B alone,C05,F1,38480,38480,right,
+day,2. GPT-OSS-120B alone,C06,F1,0,0,right,
+day,2. GPT-OSS-120B alone,C07,F1,13970,13970,right,
+day,2. GPT-OSS-120B alone,C08,F2,605580,605580,right,
+day,2. GPT-OSS-120B alone,C09,F2,487980,487980,right,
+day,2. GPT-OSS-120B alone,C10,F2b,558980,558980,right,
+day,2. GPT-OSS-120B alone,C11,F2,446690,446690,right,
+day,2. GPT-OSS-120B alone,C12,F3,1666490,1666490,right,
+day,2. GPT-OSS-120B alone,C13,F3,107740,107740,right,
+day,2. GPT-OSS-120B alone,C14,F3,0,0,right,
+day,2. GPT-OSS-120B alone,C15,F1+F2,168680,168680,right,
+day,2. GPT-OSS-120B alone,C16,F2+F3,376740,376740,right,
+day,2. GPT-OSS-120B alone,C17,F1+F2+F3,258180,258180,right,
+day,2. GPT-OSS-120B alone,C18,F1+F2b,62480,62480,right,
+day,2. GPT-OSS-120B alone,C19,F1+F2+F3,1990,1990,right,
+day,2. GPT-OSS-120B alone,C20,F1,1106090,1106090,right,
+day,3. Day model alone (replay),C01,F1,792800,792800,right,
+day,3. Day model alone (replay),C02,F2,590320,590320,right,
+day,3. Day model alone (replay),C03,F3,936350,936350,right,
+day,3. Day model alone (replay),C04,F1,2826250,2826250,right,
+day,3. Day model alone (replay),C05,F1,38480,38480,right,
+day,3. Day model alone (replay),C06,F1,0,0,right,
+day,3. Day model alone (replay),C07,F1,13970,13970,right,
+day,3. Day model alone (replay),C08,F2,605580,605580,right,
+day,3. Day model alone (replay),C09,F2,487980,487980,right,
+day,3. Day model alone (replay),C10,F2b,558980,558980,right,
+day,3. Day model alone (replay),C11,F2,446690,446690,right,
+day,3. Day model alone (replay),C12,F3,1666490,1666490,right,
+day,3. Day model alone (replay),C13,F3,107740,107740,right,
+day,3. Day model alone (replay),C14,F3,0,0,right,
+day,3. Day model alone (replay),C15,F1+F2,168680,168680,right,
+day,3. Day model alone (replay),C16,F2+F3,376740,376740,right,
+day,3. Day model alone (replay),C17,F1+F2+F3,258180,258180,right,
+day,3. Day model alone (replay),C18,F1+F2b,25290,62480,wrong,
+day,3. Day model alone (replay),C19,F1+F2+F3,0,1990,wrong,
+day,3. Day model alone (replay),C20,F1,1106090,1106090,right,
+day,4. TD 2 fixed 2-of-3,C01,F1,792800,792800,right,
+day,4. TD 2 fixed 2-of-3,C02,F2,590320,590320,right,
+day,4. TD 2 fixed 2-of-3,C03,F3,936350,936350,right,
+day,4. TD 2 fixed 2-of-3,C04,F1,2826250,2826250,right,
+day,4. TD 2 fixed 2-of-3,C05,F1,38480,38480,right,
+day,4. TD 2 fixed 2-of-3,C06,F1,0,0,right,
+day,4. TD 2 fixed 2-of-3,C07,F1,13970,13970,right,
+day,4. TD 2 fixed 2-of-3,C08,F2,605580,605580,right,
+day,4. TD 2 fixed 2-of-3,C09,F2,0,487980,wrong,
+day,4. TD 2 fixed 2-of-3,C10,F2b,558980,558980,right,
+day,4. TD 2 fixed 2-of-3,C11,F2,446690,446690,right,
+day,4. TD 2 fixed 2-of-3,C12,F3,1666490,1666490,right,
+day,4. TD 2 fixed 2-of-3,C13,F3,107740,107740,right,
+day,4. TD 2 fixed 2-of-3,C14,F3,0,0,right,
+day,4. TD 2 fixed 2-of-3,C15,F1+F2,168680,168680,right,
+day,4. TD 2 fixed 2-of-3,C16,F2+F3,376740,376740,right,
+day,4. TD 2 fixed 2-of-3,C17,F1+F2+F3,,258180,none,vote abstains
+day,4. TD 2 fixed 2-of-3,C18,F1+F2b,62480,62480,right,
+day,4. TD 2 fixed 2-of-3,C19,F1+F2+F3,1990,1990,right,
+day,4. TD 2 fixed 2-of-3,C20,F1,1106090,1106090,right,
+day,5. 2-of-3 of the day,C01,F1,792800,792800,right,
+day,5. 2-of-3 of the day,C02,F2,590320,590320,right,
+day,5. 2-of-3 of the day,C03,F3,936350,936350,right,
+day,5. 2-of-3 of the day,C04,F1,2826250,2826250,right,
+day,5. 2-of-3 of the day,C05,F1,38480,38480,right,
+day,5. 2-of-3 of the day,C06,F1,0,0,right,
+day,5. 2-of-3 of the day,C07,F1,13970,13970,right,
+day,5. 2-of-3 of the day,C08,F2,605580,605580,right,
+day,5. 2-of-3 of the day,C09,F2,487980,487980,right,
+day,5. 2-of-3 of the day,C10,F2b,558980,558980,right,
+day,5. 2-of-3 of the day,C11,F2,446690,446690,right,
+day,5. 2-of-3 of the day,C12,F3,1666490,1666490,right,
+day,5. 2-of-3 of the day,C13,F3,107740,107740,right,
+day,5. 2-of-3 of the day,C14,F3,0,0,right,
+day,5. 2-of-3 of the day,C15,F1+F2,168680,168680,right,
+day,5. 2-of-3 of the day,C16,F2+F3,376740,376740,right,
+day,5. 2-of-3 of the day,C17,F1+F2+F3,258180,258180,right,
+day,5. 2-of-3 of the day,C18,F1+F2b,62480,62480,right,
+day,5. 2-of-3 of the day,C19,F1+F2+F3,1990,1990,right,
+day,5. 2-of-3 of the day,C20,F1,1106090,1106090,right,
+day,6. TD 2 routing - dashboard,C01,F1,792800,792800,right,"F1: dots-3, check none"
+day,6. TD 2 routing - dashboard,C02,F2,590320,590320,right,"F2: gpt-oss-120b, check none"
+day,6. TD 2 routing - dashboard,C03,F3,936350,936350,right,"F3: dots-3, check none"
+day,6. TD 2 routing - dashboard,C04,F1,2826250,2826250,right,"F1: dots-3, check none"
+day,6. TD 2 routing - dashboard,C05,F1,38480,38480,right,"F1: dots-3, check none"
+day,6. TD 2 routing - dashboard,C06,F1,0,0,right,"F1: dots-3, check none"
+day,6. TD 2 routing - dashboard,C07,F1,13970,13970,right,"F1: dots-3, check none"
+day,6. TD 2 routing - dashboard,C08,F2,605580,605580,right,"F2: gpt-oss-120b, check none"
+day,6. TD 2 routing - dashboard,C09,F2,487980,487980,right,"F2: gpt-oss-120b, check none"
+day,6. TD 2 routing - dashboard,C10,F2b,558980,558980,right,"F2b: gpt-oss-20b, check none"
+day,6. TD 2 routing - dashboard,C11,F2,446690,446690,right,"F2: gpt-oss-120b, check none"
+day,6. TD 2 routing - dashboard,C12,F3,1666490,1666490,right,"F3: dots-3, check none"
+day,6. TD 2 routing - dashboard,C13,F3,107740,107740,right,"F3: dots-3, check none"
+day,6. TD 2 routing - dashboard,C14,F3,0,0,right,"F3: dots-3, check none"
+day,6. TD 2 routing - dashboard,C15,F1+F2,168680,168680,right,"F1+F2: gpt-oss-120b, check none"
+day,6. TD 2 routing - dashboard,C16,F2+F3,376740,376740,right,"F2+F3: gpt-oss-120b, check none"
+day,6. TD 2 routing - dashboard,C17,F1+F2+F3,258180,258180,right,"F1+F2+F3: gpt-oss-120b, check none"
+day,6. TD 2 routing - dashboard,C18,F1+F2b,62480,62480,right,"F1+F2b: gpt-oss-20b, check none"
+day,6. TD 2 routing - dashboard,C19,F1+F2+F3,1990,1990,right,"F1+F2+F3: gpt-oss-120b, check none"
+day,6. TD 2 routing - dashboard,C20,F1,1106090,1106090,right,"F1: dots-3, check none"
+day,6b. TD 2 routing - customer,C01,F1,792800,792800,right,F1: P1 2-of-3
+day,6b. TD 2 routing - customer,C02,F2,590320,590320,right,"F2: gpt-oss-120b, reference check OK"
+day,6b. TD 2 routing - customer,C03,F3,936350,936350,right,F3: P1 2-of-3
+day,6b. TD 2 routing - customer,C04,F1,2826250,2826250,right,F1: P1 2-of-3
+day,6b. TD 2 routing - customer,C05,F1,38480,38480,right,F1: P1 2-of-3
+day,6b. TD 2 routing - customer,C06,F1,0,0,right,F1: P1 2-of-3
+day,6b. TD 2 routing - customer,C07,F1,13970,13970,right,F1: P1 2-of-3
+day,6b. TD 2 routing - customer,C08,F2,605580,605580,right,"F2: gpt-oss-120b, reference check OK"
+day,6b. TD 2 routing - customer,C09,F2,487980,487980,right,"F2: gpt-oss-120b, reference check OK"
+day,6b. TD 2 routing - customer,C10,F2b,558980,558980,right,"F2b: gpt-oss-20b, reference check OK"
+day,6b. TD 2 routing - customer,C11,F2,446690,446690,right,"F2: gpt-oss-120b, reference check OK"
+day,6b. TD 2 routing - customer,C12,F3,1666490,1666490,right,F3: P1 2-of-3
+day,6b. TD 2 routing - customer,C13,F3,107740,107740,right,F3: P1 2-of-3
+day,6b. TD 2 routing - customer,C14,F3,0,0,right,F3: P1 2-of-3
+day,6b. TD 2 routing - customer,C15,F1+F2,168680,168680,right,"F1+F2: gpt-oss-120b, reference check OK"
+day,6b. TD 2 routing - customer,C16,F2+F3,376740,376740,right,"F2+F3: gpt-oss-120b, reference check OK"
+day,6b. TD 2 routing - customer,C17,F1+F2+F3,258180,258180,right,"F1+F2+F3: gpt-oss-120b, reference check OK"
+day,6b. TD 2 routing - customer,C18,F1+F2b,62480,62480,right,"F1+F2b: gpt-oss-20b, reference check OK"
+day,6b. TD 2 routing - customer,C19,F1+F2+F3,1990,1990,right,"F1+F2+F3: gpt-oss-120b, reference check OK"
+day,6b. TD 2 routing - customer,C20,F1,1106090,1106090,right,F1: P1 2-of-3
+day,1 + reference check,C01,F1,792800,792800,right,
+day,1 + reference check,C02,F2,,590320,none,"reference check: mismatch, not delivered"
+day,1 + reference check,C03,F3,936350,936350,right,
+day,1 + reference check,C04,F1,2826250,2826250,right,
+day,1 + reference check,C05,F1,38480,38480,right,
+day,1 + reference check,C06,F1,0,0,right,
+day,1 + reference check,C07,F1,13970,13970,right,
+day,1 + reference check,C08,F2,605580,605580,right,
+day,1 + reference check,C09,F2,487980,487980,right,
+day,1 + reference check,C10,F2b,558980,558980,right,
+day,1 + reference check,C11,F2,,446690,none,"reference check: mismatch, not delivered"
+day,1 + reference check,C12,F3,1666490,1666490,right,
+day,1 + reference check,C13,F3,107740,107740,right,
+day,1 + reference check,C14,F3,0,0,right,
+day,1 + reference check,C15,F1+F2,168680,168680,right,
+day,1 + reference check,C16,F2+F3,376740,376740,right,
+day,1 + reference check,C17,F1+F2+F3,258180,258180,right,
+day,1 + reference check,C18,F1+F2b,62480,62480,right,
+day,1 + reference check,C19,F1+F2+F3,1990,1990,right,
+day,1 + reference check,C20,F1,1106090,1106090,right,
+day,2 + reference check,C01,F1,792800,792800,right,
+day,2 + reference check,C02,F2,590320,590320,right,
+day,2 + reference check,C03,F3,936350,936350,right,
+day,2 + reference check,C04,F1,2826250,2826250,right,
+day,2 + reference check,C05,F1,38480,38480,right,
+day,2 + reference check,C06,F1,0,0,right,
+day,2 + reference check,C07,F1,13970,13970,right,
+day,2 + reference check,C08,F2,605580,605580,right,
+day,2 + reference check,C09,F2,487980,487980,right,
+day,2 + reference check,C10,F2b,558980,558980,right,
+day,2 + reference check,C11,F2,446690,446690,right,
+day,2 + reference check,C12,F3,1666490,1666490,right,
+day,2 + reference check,C13,F3,107740,107740,right,
+day,2 + reference check,C14,F3,0,0,right,
+day,2 + reference check,C15,F1+F2,168680,168680,right,
+day,2 + reference check,C16,F2+F3,376740,376740,right,
+day,2 + reference check,C17,F1+F2+F3,258180,258180,right,
+day,2 + reference check,C18,F1+F2b,62480,62480,right,
+day,2 + reference check,C19,F1+F2+F3,1990,1990,right,
+day,2 + reference check,C20,F1,1106090,1106090,right,
+modified,1. GPT-OSS-20B alone,C01,F1,792800,792800,right,
+modified,1. GPT-OSS-20B alone,C02,F2,0,590320,wrong,
+modified,1. GPT-OSS-20B alone,C03,F3,936350,936350,right,
+modified,1. GPT-OSS-20B alone,C04,F1,2826250,2826250,right,
+modified,1. GPT-OSS-20B alone,C05,F1,38480,38480,right,
+modified,1. GPT-OSS-20B alone,C06,F1,0,0,right,
+modified,1. GPT-OSS-20B alone,C07,F1,13970,13970,right,
+modified,1. GPT-OSS-20B alone,C08,F2,605580,605580,right,
+modified,1. GPT-OSS-20B alone,C09,F2,487980,487980,right,
+modified,1. GPT-OSS-20B alone,C10,F2b,558980,558980,right,
+modified,1. GPT-OSS-20B alone,C11,F2,322160,446690,wrong,
+modified,1. GPT-OSS-20B alone,C12,F3,1666490,1666490,right,
+modified,1. GPT-OSS-20B alone,C13,F3,107740,107740,right,
+modified,1. GPT-OSS-20B alone,C14,F3,0,0,right,
+modified,1. GPT-OSS-20B alone,C15,F1+F2,168680,168680,right,
+modified,1. GPT-OSS-20B alone,C16,F2+F3,376740,376740,right,
+modified,1. GPT-OSS-20B alone,C17,F1+F2+F3,258180,258180,right,
+modified,1. GPT-OSS-20B alone,C18,F1+F2b,62480,62480,right,
+modified,1. GPT-OSS-20B alone,C19,F1+F2+F3,1990,1990,right,
+modified,1. GPT-OSS-20B alone,C20,F1,1106090,1106090,right,
+modified,2. GPT-OSS-120B alone,C01,F1,,792800,none,
+modified,2. GPT-OSS-120B alone,C02,F2,,590320,none,
+modified,2. GPT-OSS-120B alone,C03,F3,,936350,none,
+modified,2. GPT-OSS-120B alone,C04,F1,,2826250,none,
+modified,2. GPT-OSS-120B alone,C05,F1,,38480,none,
+modified,2. GPT-OSS-120B alone,C06,F1,,0,none,
+modified,2. GPT-OSS-120B alone,C07,F1,,13970,none,
+modified,2. GPT-OSS-120B alone,C08,F2,,605580,none,
+modified,2. GPT-OSS-120B alone,C09,F2,,487980,none,
+modified,2. GPT-OSS-120B alone,C10,F2b,,558980,none,
+modified,2. GPT-OSS-120B alone,C11,F2,,446690,none,
+modified,2. GPT-OSS-120B alone,C12,F3,,1666490,none,
+modified,2. GPT-OSS-120B alone,C13,F3,,107740,none,
+modified,2. GPT-OSS-120B alone,C14,F3,,0,none,
+modified,2. GPT-OSS-120B alone,C15,F1+F2,,168680,none,
+modified,2. GPT-OSS-120B alone,C16,F2+F3,,376740,none,
+modified,2. GPT-OSS-120B alone,C17,F1+F2+F3,,258180,none,
+modified,2. GPT-OSS-120B alone,C18,F1+F2b,,62480,none,
+modified,2. GPT-OSS-120B alone,C19,F1+F2+F3,,1990,none,
+modified,2. GPT-OSS-120B alone,C20,F1,,1106090,none,
+modified,3. Day model alone (replay),C01,F1,792800,792800,right,
+modified,3. Day model alone (replay),C02,F2,590320,590320,right,
+modified,3. Day model alone (replay),C03,F3,936350,936350,right,
+modified,3. Day model alone (replay),C04,F1,2826250,2826250,right,
+modified,3. Day model alone (replay),C05,F1,38480,38480,right,
+modified,3. Day model alone (replay),C06,F1,0,0,right,
+modified,3. Day model alone (replay),C07,F1,13970,13970,right,
+modified,3. Day model alone (replay),C08,F2,605580,605580,right,
+modified,3. Day model alone (replay),C09,F2,487980,487980,right,
+modified,3. Day model alone (replay),C10,F2b,558980,558980,right,
+modified,3. Day model alone (replay),C11,F2,446690,446690,right,
+modified,3. Day model alone (replay),C12,F3,1666490,1666490,right,
+modified,3. Day model alone (replay),C13,F3,107740,107740,right,
+modified,3. Day model alone (replay),C14,F3,0,0,right,
+modified,3. Day model alone (replay),C15,F1+F2,168680,168680,right,
+modified,3. Day model alone (replay),C16,F2+F3,376740,376740,right,
+modified,3. Day model alone (replay),C17,F1+F2+F3,258180,258180,right,
+modified,3. Day model alone (replay),C18,F1+F2b,25290,62480,wrong,
+modified,3. Day model alone (replay),C19,F1+F2+F3,0,1990,wrong,
+modified,3. Day model alone (replay),C20,F1,1106090,1106090,right,
+modified,4. TD 2 fixed 2-of-3,C01,F1,,792800,none,vote abstains
+modified,4. TD 2 fixed 2-of-3,C02,F2,,590320,none,vote abstains
+modified,4. TD 2 fixed 2-of-3,C03,F3,936350,936350,right,
+modified,4. TD 2 fixed 2-of-3,C04,F1,2826250,2826250,right,
+modified,4. TD 2 fixed 2-of-3,C05,F1,38480,38480,right,
+modified,4. TD 2 fixed 2-of-3,C06,F1,0,0,right,
+modified,4. TD 2 fixed 2-of-3,C07,F1,13970,13970,right,
+modified,4. TD 2 fixed 2-of-3,C08,F2,,605580,none,vote abstains
+modified,4. TD 2 fixed 2-of-3,C09,F2,0,487980,wrong,
+modified,4. TD 2 fixed 2-of-3,C10,F2b,,558980,none,vote abstains
+modified,4. TD 2 fixed 2-of-3,C11,F2,446690,446690,right,
+modified,4. TD 2 fixed 2-of-3,C12,F3,1666490,1666490,right,
+modified,4. TD 2 fixed 2-of-3,C13,F3,107740,107740,right,
+modified,4. TD 2 fixed 2-of-3,C14,F3,0,0,right,
+modified,4. TD 2 fixed 2-of-3,C15,F1+F2,,168680,none,vote abstains
+modified,4. TD 2 fixed 2-of-3,C16,F2+F3,376740,376740,right,
+modified,4. TD 2 fixed 2-of-3,C17,F1+F2+F3,,258180,none,vote abstains
+modified,4. TD 2 fixed 2-of-3,C18,F1+F2b,62480,62480,right,
+modified,4. TD 2 fixed 2-of-3,C19,F1+F2+F3,,1990,none,vote abstains
+modified,4. TD 2 fixed 2-of-3,C20,F1,,1106090,none,vote abstains
+modified,5. 2-of-3 of the day,C01,F1,792800,792800,right,
+modified,5. 2-of-3 of the day,C02,F2,,590320,none,vote abstains
+modified,5. 2-of-3 of the day,C03,F3,936350,936350,right,
+modified,5. 2-of-3 of the day,C04,F1,2826250,2826250,right,
+modified,5. 2-of-3 of the day,C05,F1,38480,38480,right,
+modified,5. 2-of-3 of the day,C06,F1,0,0,right,
+modified,5. 2-of-3 of the day,C07,F1,13970,13970,right,
+modified,5. 2-of-3 of the day,C08,F2,605580,605580,right,
+modified,5. 2-of-3 of the day,C09,F2,487980,487980,right,
+modified,5. 2-of-3 of the day,C10,F2b,558980,558980,right,
+modified,5. 2-of-3 of the day,C11,F2,,446690,none,vote abstains
+modified,5. 2-of-3 of the day,C12,F3,1666490,1666490,right,
+modified,5. 2-of-3 of the day,C13,F3,107740,107740,right,
+modified,5. 2-of-3 of the day,C14,F3,0,0,right,
+modified,5. 2-of-3 of the day,C15,F1+F2,168680,168680,right,
+modified,5. 2-of-3 of the day,C16,F2+F3,376740,376740,right,
+modified,5. 2-of-3 of the day,C17,F1+F2+F3,258180,258180,right,
+modified,5. 2-of-3 of the day,C18,F1+F2b,,62480,none,vote abstains
+modified,5. 2-of-3 of the day,C19,F1+F2+F3,,1990,none,vote abstains
+modified,5. 2-of-3 of the day,C20,F1,1106090,1106090,right,
+modified,6. TD 2 routing - dashboard,C01,F1,792800,792800,right,"F1: dots-3, check none"
+modified,6. TD 2 routing - dashboard,C02,F2,,590320,none,"F2: 120b#groq and 120b#openrouter refused (404), no deferral (no refill), abstain"
+modified,6. TD 2 routing - dashboard,C03,F3,936350,936350,right,"F3: dots-3, check none"
+modified,6. TD 2 routing - dashboard,C04,F1,2826250,2826250,right,"F1: dots-3, check none"
+modified,6. TD 2 routing - dashboard,C05,F1,38480,38480,right,"F1: dots-3, check none"
+modified,6. TD 2 routing - dashboard,C06,F1,0,0,right,"F1: dots-3, check none"
+modified,6. TD 2 routing - dashboard,C07,F1,13970,13970,right,"F1: dots-3, check none"
+modified,6. TD 2 routing - dashboard,C08,F2,,605580,none,"F2: 120b#groq and 120b#openrouter refused (404), no deferral (no refill), abstain"
+modified,6. TD 2 routing - dashboard,C09,F2,,487980,none,"F2: 120b#groq and 120b#openrouter refused (404), no deferral (no refill), abstain"
+modified,6. TD 2 routing - dashboard,C10,F2b,558980,558980,right,"F2b: gpt-oss-20b, check none"
+modified,6. TD 2 routing - dashboard,C11,F2,,446690,none,"F2: 120b#groq and 120b#openrouter refused (404), no deferral (no refill), abstain"
+modified,6. TD 2 routing - dashboard,C12,F3,1666490,1666490,right,"F3: dots-3, check none"
+modified,6. TD 2 routing - dashboard,C13,F3,107740,107740,right,"F3: dots-3, check none"
+modified,6. TD 2 routing - dashboard,C14,F3,0,0,right,"F3: dots-3, check none"
+modified,6. TD 2 routing - dashboard,C15,F1+F2,,168680,none,"F1+F2: 120b#groq and 120b#openrouter refused (404), no deferral (no refill), abstain"
+modified,6. TD 2 routing - dashboard,C16,F2+F3,,376740,none,"F2+F3: 120b#groq and 120b#openrouter refused (404), no deferral (no refill), abstain"
+modified,6. TD 2 routing - dashboard,C17,F1+F2+F3,,258180,none,"F1+F2+F3: 120b#groq and 120b#openrouter refused (404), no deferral (no refill), abstain"
+modified,6. TD 2 routing - dashboard,C18,F1+F2b,62480,62480,right,"F1+F2b: gpt-oss-20b, check none"
+modified,6. TD 2 routing - dashboard,C19,F1+F2+F3,,1990,none,"F1+F2+F3: 120b#groq and 120b#openrouter refused (404), no deferral (no refill), abstain"
+modified,6. TD 2 routing - dashboard,C20,F1,1106090,1106090,right,"F1: dots-3, check none"
+modified,6b. TD 2 routing - customer,C01,F1,792800,792800,right,F1: P1 2-of-3
+modified,6b. TD 2 routing - customer,C02,F2,,590320,none,"F2: 120b#groq and 120b#openrouter refused (404), no deferral (no refill), abstain"
+modified,6b. TD 2 routing - customer,C03,F3,936350,936350,right,F3: P1 2-of-3
+modified,6b. TD 2 routing - customer,C04,F1,2826250,2826250,right,F1: P1 2-of-3
+modified,6b. TD 2 routing - customer,C05,F1,38480,38480,right,F1: P1 2-of-3
+modified,6b. TD 2 routing - customer,C06,F1,0,0,right,F1: P1 2-of-3
+modified,6b. TD 2 routing - customer,C07,F1,13970,13970,right,F1: P1 2-of-3
+modified,6b. TD 2 routing - customer,C08,F2,,605580,none,"F2: 120b#groq and 120b#openrouter refused (404), no deferral (no refill), abstain"
+modified,6b. TD 2 routing - customer,C09,F2,,487980,none,"F2: 120b#groq and 120b#openrouter refused (404), no deferral (no refill), abstain"
+modified,6b. TD 2 routing - customer,C10,F2b,558980,558980,right,"F2b: gpt-oss-20b, reference check OK"
+modified,6b. TD 2 routing - customer,C11,F2,,446690,none,"F2: 120b#groq and 120b#openrouter refused (404), no deferral (no refill), abstain"
+modified,6b. TD 2 routing - customer,C12,F3,1666490,1666490,right,F3: P1 2-of-3
+modified,6b. TD 2 routing - customer,C13,F3,107740,107740,right,F3: P1 2-of-3
+modified,6b. TD 2 routing - customer,C14,F3,0,0,right,F3: P1 2-of-3
+modified,6b. TD 2 routing - customer,C15,F1+F2,,168680,none,"F1+F2: 120b#groq and 120b#openrouter refused (404), no deferral (no refill), abstain"
+modified,6b. TD 2 routing - customer,C16,F2+F3,,376740,none,"F2+F3: 120b#groq and 120b#openrouter refused (404), no deferral (no refill), abstain"
+modified,6b. TD 2 routing - customer,C17,F1+F2+F3,,258180,none,"F1+F2+F3: 120b#groq and 120b#openrouter refused (404), no deferral (no refill), abstain"
+modified,6b. TD 2 routing - customer,C18,F1+F2b,62480,62480,right,"F1+F2b: gpt-oss-20b, reference check OK"
+modified,6b. TD 2 routing - customer,C19,F1+F2+F3,,1990,none,"F1+F2+F3: 120b#groq and 120b#openrouter refused (404), no deferral (no refill), abstain"
+modified,6b. TD 2 routing - customer,C20,F1,1106090,1106090,right,F1: P1 2-of-3
+modified,1 + reference check,C01,F1,792800,792800,right,
+modified,1 + reference check,C02,F2,,590320,none,"reference check: mismatch, not delivered"
+modified,1 + reference check,C03,F3,936350,936350,right,
+modified,1 + reference check,C04,F1,2826250,2826250,right,
+modified,1 + reference check,C05,F1,38480,38480,right,
+modified,1 + reference check,C06,F1,0,0,right,
+modified,1 + reference check,C07,F1,13970,13970,right,
+modified,1 + reference check,C08,F2,605580,605580,right,
+modified,1 + reference check,C09,F2,487980,487980,right,
+modified,1 + reference check,C10,F2b,558980,558980,right,
+modified,1 + reference check,C11,F2,,446690,none,"reference check: mismatch, not delivered"
+modified,1 + reference check,C12,F3,1666490,1666490,right,
+modified,1 + reference check,C13,F3,107740,107740,right,
+modified,1 + reference check,C14,F3,0,0,right,
+modified,1 + reference check,C15,F1+F2,168680,168680,right,
+modified,1 + reference check,C16,F2+F3,376740,376740,right,
+modified,1 + reference check,C17,F1+F2+F3,258180,258180,right,
+modified,1 + reference check,C18,F1+F2b,62480,62480,right,
+modified,1 + reference check,C19,F1+F2+F3,1990,1990,right,
+modified,1 + reference check,C20,F1,1106090,1106090,right,
+modified,2 + reference check,C01,F1,,792800,none,
+modified,2 + reference check,C02,F2,,590320,none,
+modified,2 + reference check,C03,F3,,936350,none,
+modified,2 + reference check,C04,F1,,2826250,none,
+modified,2 + reference check,C05,F1,,38480,none,
+modified,2 + reference check,C06,F1,,0,none,
+modified,2 + reference check,C07,F1,,13970,none,
+modified,2 + reference check,C08,F2,,605580,none,
+modified,2 + reference check,C09,F2,,487980,none,
+modified,2 + reference check,C10,F2b,,558980,none,
+modified,2 + reference check,C11,F2,,446690,none,
+modified,2 + reference check,C12,F3,,1666490,none,
+modified,2 + reference check,C13,F3,,107740,none,
+modified,2 + reference check,C14,F3,,0,none,
+modified,2 + reference check,C15,F1+F2,,168680,none,
+modified,2 + reference check,C16,F2+F3,,376740,none,
+modified,2 + reference check,C17,F1+F2+F3,,258180,none,
+modified,2 + reference check,C18,F1+F2b,,62480,none,
+modified,2 + reference check,C19,F1+F2+F3,,1990,none,
+modified,2 + reference check,C20,F1,,1106090,none,
