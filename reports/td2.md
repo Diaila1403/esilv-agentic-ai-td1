@@ -8,9 +8,9 @@ Each pair owns one step and one folder under [`td2/`](../td2/README.md). Each fo
 
 | Step | Pair | Folder | Status at this commit |
 |---|---|---|---|
-| 1. k-of-n vote | A | [`td2/A-quorum/`](../td2/A-quorum/README.md) | done; reviewed by Pair C |
-| 2. Wrong consensus | B | [`td2/B-consensus/`](../td2/B-consensus/README.md) | section written (case C09); reviewed by Pair C, review by Pair A to write |
-| 3. Routing rule | C | [`td2/C-routing/`](../td2/C-routing/README.md) | done; awaiting the reviews of Pairs A and B |
+| 1. k-of-n vote | A | [`td2/A-quorum/`](../td2/A-quorum/README.md) | done; reviewed by Pairs B and C |
+| 2. Wrong consensus | B | [`td2/B-consensus/`](../td2/B-consensus/README.md) | done (case C09); evidence files committed; reviewed by Pairs A and C |
+| 3. Routing rule | C | [`td2/C-routing/`](../td2/C-routing/README.md) | done; reviewed by Pairs A and B |
 
 Evidence: the 104 **real** calls of [`traces-td1.csv`](../td1/traces-td1.csv) (21 October 2026) and [`reference-td1.csv`](../td1/reference-td1.csv); no new network call in TD 2. Synthetic vote examples and simulator states are labelled **simulation**.
 
@@ -103,9 +103,9 @@ In C01 and C02, north-mini-code returned HTTP 401. In C20, Qwen returned HTTP 42
 Some decisions were reached with only the minimum number of votes required. For example, C01 and C20 reached consensus with 2 votes out of 3. If another model had failed, the system would have abstained.
 
 ## Step 2 — The wrong consensus (Pair B)
-Folder: [`td2/B-consensus/`](../td2/B-consensus/README.md). Review by Pair C: [`review-2.md`](../td2/B-consensus/review-2.md).
+Folder: [`td2/B-consensus/`](../td2/B-consensus/README.md): queries verbatim ([`queries-c09.sql`](../td2/B-consensus/queries-c09.sql)), delta query ([`delta-c09.sql`](../td2/B-consensus/delta-c09.sql)) and the script that replays everything, `python3 td2/B-consensus/c09_evidence.py`. Reviews: Pair A [`review-1.md`](../td2/B-consensus/review-1.md), Pair C [`review-2.md`](../td2/B-consensus/review-2.md).
 
-**Nature of the evidence.** Real batch. The case comes from our own `traces-td1.csv` (104 real rows, five models, last attempt of each model for each question) and `reference-td1.csv`. It is not synthetic and not a supplied example. No new network call in TD 2. The quorum results are counted by hand from the stored traces; they match Pair A's table.
+**Nature of the evidence.** Real batch. The case comes from our own `traces-td1.csv` (104 real rows, five models, last attempt of each model for each question) and `reference-td1.csv`. It is not synthetic and not a supplied example. No new network call in TD 2. The quorum results were first counted by hand; they are now produced by Pair A's `vote_k_sur_n` (`c09_evidence.py`, output `td2/B-consensus/outputs/vote-c09.json`: fixed 2-of-3 `consensus: true, value: 0, votes: 2`; 3-of-5 `consensus: false, votes: 2`) and match Pair A's table.
 
 ### How we searched
 We looked, for each question, for two or more models with `verdict = incorrect` and the **same value**. We found three shared wrong values:
@@ -142,7 +142,7 @@ Note: gpt-oss-120b and gpt-oss-20b are from the same family, so the two correct 
 
 ### Evidence 2 - The faulty SQL clauses
 
-**north-mini-code (value 0):**
+**north-mini-code (value 0)** (reformatted here; the verbatim query, with its comments `-- Compute age on 2026-09-26` and `-- Age = year difference`, is in `queries-c09.sql`):
 
 ```sql
 SELECT COALESCE(SUM(o.quantity_product * p.price), 0) AS revenue_cents
@@ -219,7 +219,7 @@ ORDER BY c.customer_id;
 | C009 | 2001-03-10 | 9 | 61330 |
 | **Total** | | | **487980** |
 
-The two faulty queries count none of these six customers. The difference is 487980 - 0 = **487980 cents**, which is the full reference value.
+This query lists what the reference counts. The true delta, which applies the faulty `WHERE` clauses to the same order lines, is [`delta-c09.sql`](../td2/B-consensus/delta-c09.sql) (output `outputs/delta-c09.csv`): north-mini-code and qwen miss all six customers (487980 missed, 0 added), and Dots misses all but C003 (440080 missed, 0 added, 487980 − 440080 = 47900). The two faulty queries count none of these six customers. The difference is 487980 - 0 = **487980 cents**, which is the full reference value.
 
 Side note: the wrong value of Dots (47900) is exactly the revenue of C003, who was born on 2001-09-26. Dots kept only this customer. This is a boundary mistake on the birth date.
 
@@ -391,17 +391,17 @@ Every pair reviews the two others; a review states what was re-run, what holds, 
 |---|---|---|---|
 | Pair A | Pair C | [`td2/A-quorum/review-2.md`](../td2/A-quorum/review-2.md) | done: contract met (13/13 checks), CSV reproduced byte-identical, independent count agrees; two reproducibility fixes applied, four changes requested |
 | Pair B | Pair C | [`td2/B-consensus/review-2.md`](../td2/B-consensus/review-2.md) | done: every figure reproduced (the three shared wrong values C08, C09, C10; the C09 quorums; the SQL results; the delta total 487980); four changes requested: evidence files and README in the folder, a delta query that uses the faulty clauses, the north-mini-code query verbatim, the vote shown with `atelier-vote.py` |
-| Pair A | Pair B | [`td2/A-quorum/review-1.md`](../td2/A-quorum/review-1.md) | to write |
-| Pair B | Pair A | [`td2/B-consensus/review-1.md`](../td2/B-consensus/review-1.md) | to write |
-| Pair C | Pair A | [`td2/C-routing/review-1.md`](../td2/C-routing/review-1.md) | to write |
-| Pair C | Pair B | [`td2/C-routing/review-2.md`](../td2/C-routing/review-2.md) | to write |
+| Pair A | Pair B | [`td2/A-quorum/review-1.md`](../td2/A-quorum/review-1.md) | done : every command replays, independent count agrees 20/20; four changes requested (three of them still open from Pair C's review) |
+| Pair B | Pair A | [`td2/B-consensus/review-1.md`](../td2/B-consensus/review-1.md) | done: four changes requested (evidence files, delta, README, vote with `vote_k_sur_n`), applied |
+| Pair C | Pair A | [`td2/C-routing/review-1.md`](../td2/C-routing/review-1.md) | done: six changes requested; 1 and 6 applied, 2 partly |
+| Pair C | Pair B | [`td2/C-routing/review-2.md`](../td2/C-routing/review-2.md) |: every command replays, every TD 1 cell re-executed on the database; three changes requested |
 
 ## Contributions
 
 | Pair | Members | Work |
 |---|---|---|
-| A | Diaila DIALLO, Meriam BOUMEDIENE, | Step 1: `vote_k_sur_n`, synthetic examples, 2-of-3 versus 3-of-5 table |
-| B | Simeon SIMEONOV, Arthur GAUCHE, Imane BOUNA MOCTAR | Step 2: wrong consensus C09, faulty SQL diagnosis, delta SQL query |
+| A | Diaila DIALLO, Meriam BOUMEDIENE | Step 1: `vote_k_sur_n`, synthetic examples, 2-of-3 versus 3-of-5 table |
+| B | Simeon SIMEONOV, Arthur GAUCHÉ, Imane BOUNA MOCTAR | Step 2: wrong consensus C09, faulty SQL diagnosis, delta SQL query, evidence script; reviews of Pairs A and C |
 | C | Jean VASSEUR, Lina ZAAG | Step 3: rates per family, routing rule, adapted simulator, priority analysis; per-pair layout; reviews of Pairs A and B |
 
 ## Next steps

@@ -45,4 +45,4 @@ Each command regenerates its file in `outputs/` byte for byte (checked on 18 Nov
 
 ## Reviews received
 
-[`review-1.md`](review-1.md) by Pair A and [`review-2.md`](review-2.md) by Pair B, to write (each file already holds the outline of a review).
+[`review-1.md`](review-1.md) by Pair A and [`review-2.md`](review-2.md) by Pair B (filed 11 December 2026).

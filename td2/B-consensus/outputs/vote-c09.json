@@ -1,0 +1,45 @@
+{
+  "fixed 2-of-3": {
+    "case": "C09",
+    "nature": "real",
+    "n": 3,
+    "k": 2,
+    "panel": [
+      "groq:openai/gpt-oss-120b",
+      "openrouter:cohere/north-mini-code:free",
+      "groq:qwen/qwen3.8-27b"
+    ],
+    "decision": {
+      "consensus": true,
+      "value": 0,
+      "votes": 2,
+      "models": [
+        "openrouter:cohere/north-mini-code:free",
+        "groq:qwen/qwen3.8-27b"
+      ]
+    },
+    "reference": 487980,
+    "matches_reference": false
+  },
+  "3-of-5": {
+    "case": "C09",
+    "nature": "real",
+    "n": 5,
+    "k": 3,
+    "panel": [
+      "groq:openai/gpt-oss-120b",
+      "openrouter:cohere/north-mini-code:free",
+      "groq:qwen/qwen3.8-27b",
+      "groq:openai/gpt-oss-20b",
+      "openrouter:dots-studio/dots-3-note-preview:free"
+    ],
+    "decision": {
+      "consensus": false,
+      "value": null,
+      "votes": 2,
+      "models": []
+    },
+    "reference": 487980,
+    "matches_reference": null
+  }
+}

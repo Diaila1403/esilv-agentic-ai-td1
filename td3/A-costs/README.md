@@ -22,7 +22,7 @@ Actual spend and API-equivalent costs are reported separately. When a price or a
 | GPT-OSS-120B | 20 | 0 | 0 | 0.00784820 |
 | Day model (Ling) | 18 | 2 | 0 | N/A |
 | TD2 fixed 2-of-3 | 18 | 1 | 1 | N/A |
-| New 2-of-3 | 19 | 0 | 1 | N/A |
+| New 2-of-3 (120B, 20B, day model) | 20 | 0 | 0 | N/A |
 | TD2 dashboard routing | 20 | 0 | 0 | N/A |
 
 ## Limitations

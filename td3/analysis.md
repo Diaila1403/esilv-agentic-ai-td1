@@ -14,7 +14,7 @@ c_r + (w_r/20)·E + (a_r/20)·A = c_s + (w_s/20)·E + (a_s/20)·A ⇒ E* = (c_r 
 | 2 + check vs 1 + check (20b with check: 0 wrong, 2 of 20 no answer) | same wrong count, so the tipping point is on A: (0.00039241 − 0.00020923) / (2/20) | **A\* = 0.0018 USD** | 20b + check wins only if an abstention costs less than 0.2 cent; at A = 2 USD it is 0.20 USD per question more expensive |
 | 2 + check vs lines 3 to 6b | N/A | none | their call cost is N/A (no dated price for the exact model) |
 
-The price difference between the models (0.00018 USD per question) is about 1,000 times smaller than one abstention and 100,000 times smaller than one error. The decision is driven by errors and abstentions, not by token prices.
+The price difference between the models (0.00018 USD per question) is about 10,000 times smaller than one abstention (2 / 0.00018 ≈ 10,900) and 1,000,000 times smaller than one error (200 / 0.00018 ≈ 1,090,000) (review B, finding 1). The decision is driven by errors and abstentions, not by token prices.
 
 ## Uncertainty: 95 % interval (Wilson, z = 1.96, n = 20)
 

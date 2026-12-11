@@ -238,7 +238,22 @@ def evaluate(key, w, runner, label, panel="", threshold=""):
     natives = [c.native for c in calls if not c.refused]
     spend = sum(x or 0 for x in natives)
     natures = sorted({c.nature for c in calls})
-    models = sorted({c.model for c in known if PRICE.get(c.model, {}).get("i") is not None})
+    # price date of every priced model the line calls, refused calls included (line 2, modified case)
+    models = sorted({c.model for c in calls if PRICE.get(c.model, {}).get("i") is not None})
+    refused = sum(c.refused for c in calls)
+    empty = sum(c.native is None for c in calls if not c.refused)
+    zero = sum(c.native is not None for c in calls if not c.refused)
+    evidence = []
+    if empty:
+        evidence.append(f"{empty} answered calls with empty cost_native: Groq Free plan, calls of 21/10/2026 "
+                        "(td1/five-model-summary-en.csv, access_used; portefeuille-modeles-2026-09-28.csv, "
+                        "rows G5 gratuit)")
+    if zero:
+        evidence.append(f"{zero} answered calls with cost_native = 0 in the trace (OpenRouter :free route)")
+    evidence.append(f"{refused} refused calls (HTTP 401/404/429), cost 0" if refused else "refused calls: none")
+    files = sorted({c.src.split(':')[0] for c in calls if c.nature != 'modified case'})
+    if any(c.nature == "modified case" for c in calls):
+        files.append("td3/modified-case-en.md (synthetic HTTP 404 calls)")
     lim = ["20 questions, one run at temperature 0"]
     if "replay" in natures:
         lim.append("day-model lines replayed from 25/09/2026")
@@ -253,19 +268,19 @@ def evaluate(key, w, runner, label, panel="", threshold=""):
         "key": key, "configuration": label, "panel": panel, "threshold": threshold, "case_ids": "C01-C20",
         "nature": " + ".join(natures), "questions_submitted": N,
         "correct": res["right"], "incorrect": res["wrong"], "abstentions": res["none"],
-        "access_failures": sum(c.refused for c in calls), "attempts": len(calls),
+        "access_failures": refused, "attempts": len(calls),
         "known_usage_attempts": len(known), "costed_attempts": len(costed),
         "coverage": f"{len(costed)}/{len(known)}",
         "input_tokens": sum(c.tin for c in known), "output_tokens": sum(c.tout for c in known),
         "elapsed_seconds": round(sum(c.latency or 0 for c in calls) / 1000, 1),
         "actual_spend_usd_ex_tax": round(spend, 6),
-        "actual_spend_evidence": "cost_native of the trace lines (free routes: 0 or empty); refused calls: none",
+        "actual_spend_evidence": "; ".join(evidence),
         "api_equivalent_usd_ex_tax": round(sub, 8) if complete else "N/A",
         "known_subtotal_usd_ex_tax": round(sub, 8),
         "api_equivalent_per_question_usd_ex_tax": round(sub / N, 9) if complete else "N/A",
         "price_date": "; ".join(sorted({PRICE[m]["date"] for m in models})) or "N/A",
         "price_source": "td3/day-prices.csv",
-        "trace_file": "; ".join(sorted({c.src.split(':')[0] for c in calls if c.nature != 'modified case'})),
+        "trace_file": "; ".join(files),
         "limitations": "; ".join(lim),
         "_calls_per_q": sub / N if complete else None, "_known_per_q": sub / N, "_per_q": per_q,
         "_calls": calls,

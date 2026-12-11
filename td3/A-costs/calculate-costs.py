@@ -25,9 +25,16 @@ def number(value):
     return float(value)
 
 
+def load_traces(rel):
+    rows = load_csv(ROOT / rel)
+    for row in rows:
+        row["_file"] = rel
+    return rows
+
+
 traces = (
-    load_csv(ROOT / "td1/traces-td1.csv")
-    + load_csv(TD3 / "traces-day-model.csv")
+    load_traces("td1/traces-td1.csv")
+    + load_traces("td3/traces-day-model.csv")
 )
 
 prices = {
@@ -159,29 +166,66 @@ def evaluate(name, panel, k=1, routed=False):
         row["model_requested"] for row in selected
     })
 
+    # A refused call (no token counter) costs 0: it is not a missing price.
+    # Only a call with known usage and no dated price is missing.
     missing = sorted({
         row["model_requested"]
         for row, cost in zip(selected, costs)
-        if cost is None
+        if cost is None and row in usage
     })
+
+    # TD 1 calls are real (21/10/2026); only the day-model lines are replayed.
+    natures = {
+        "replay" if row["model_requested"] == LING else "real"
+        for row in selected
+    }
+    nature = " + ".join(n for n in ("real", "replay") if n in natures)
+
+    refused = sum(
+        row["http_status"] in ("401", "404", "429")
+        for row in selected
+    )
+
+    # Real spend: cost_native when given (OpenRouter :free routes write 0);
+    # empty on Groq, where 0 is proved by the Groq Free plan (dated source).
+    answered = [
+        row for row in selected
+        if row["http_status"] not in ("401", "404", "429")
+    ]
+    empty = sum(row["cost_native"] == "" for row in answered)
+    zero = sum(row["cost_native"] not in ("", None) for row in answered)
+    evidence = []
+    if empty:
+        evidence.append(
+            f"{empty} answered calls with empty cost_native: Groq Free plan, "
+            "calls of 21/10/2026 (td1/five-model-summary-en.csv, access_used; "
+            "portefeuille-modeles-2026-09-28.csv, rows G5 gratuit)"
+        )
+    if zero:
+        evidence.append(
+            f"{zero} answered calls with cost_native = 0 in the trace "
+            "(OpenRouter :free route)"
+        )
+    evidence.append(
+        f"{refused} refused calls (HTTP 401/404/429), cost 0"
+        if refused else "refused calls: none"
+    )
 
     return {
         "configuration": name,
         "panel": "; ".join(models),
         "threshold": k,
         "case_ids": "; ".join(cases),
-        "nature": "replay",
+        "nature": nature,
         "questions_submitted": len(cases),
         "correct": correct,
         "incorrect": incorrect,
         "abstentions": abstentions,
-        "access_failures": sum(
-            row["http_status"] in ("401", "404", "429")
-            for row in selected
-        ),
+        "access_failures": refused,
         "attempts": len(selected),
         "known_usage_attempts": len(usage),
         "costed_attempts": len(known),
+        "coverage": f"{len(known)}/{len(usage)}",
         "input_tokens": sum(
             number(row["tokens_prompt"]) for row in usage
         ),
@@ -193,9 +237,7 @@ def evaluate(name, panel, k=1, routed=False):
             for row in selected
         ) / 1000,
         "actual_spend_usd_ex_tax": 0,
-        "actual_spend_evidence":
-            "TD2 routing rule: documented free routes; "
-            "no new calls during replay",
+        "actual_spend_evidence": "; ".join(evidence),
         "api_equivalent_usd_ex_tax": total,
         "known_subtotal_usd_ex_tax": subtotal,
         "api_equivalent_per_question_usd_ex_tax":
@@ -206,10 +248,11 @@ def evaluate(name, panel, k=1, routed=False):
         "price_source": "; ".join(sorted({
             prices[m]["price_source"] for m in models
         })),
-        "trace_file":
-            "td1/traces-td1.csv; td3/traces-day-model.csv",
+        "trace_file": "; ".join(sorted({
+            row["_file"] for row in selected
+        })),
         "limitations":
-            "20-case replay; missing prices or usage: "
+            "20 questions; missing prices: "
             + (", ".join(missing) or "none")
     }
 
@@ -219,7 +262,7 @@ results = [
     evaluate("GPT-OSS-120B alone", [M120]),
     evaluate("Day model alone", [LING]),
     evaluate("TD2 fixed 2-of-3", [M120, COHERE, QWEN], 2),
-    evaluate("New 2-of-3", [M120, LING, QWEN], 2),
+    evaluate("New 2-of-3", [M120, M20, LING], 2),
     evaluate("TD2 routing - dashboard", [], routed=True)
 ]
 

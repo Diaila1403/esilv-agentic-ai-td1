@@ -1,0 +1,7 @@
+query,executed_value,stored_value,verdict,reference
+reference,487980,487980,reference,487980
+groq:openai/gpt-oss-120b,487980,487980,correct,487980
+groq:openai/gpt-oss-20b,487980,487980,correct,487980
+openrouter:cohere/north-mini-code:free,0,0,incorrect,487980
+groq:qwen/qwen3.8-27b,0,0,incorrect,487980
+openrouter:dots-studio/dots-3-note-preview:free,47900,47900,incorrect,487980

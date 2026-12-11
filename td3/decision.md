@@ -37,7 +37,7 @@ Lines 3, 4, 5, 6 and 6b have no total: they call a model with no dated paid pric
 **Line 2, `openai/gpt-oss-120b`, with the reference check** (validated query of the family, deterministic, 0 USD).
 
 - 20 of 20 right, 0 wrong, 0 without answer; calls 0.00784820 USD for 20 questions, **0.00039241 USD per question**, total 0.00039 USD per question.
-- It is the only configuration that meets the customer constraint (deterministic check) **and** has a complete cost (coverage 20/20).
+- Of the two configurations that meet the customer constraint (deterministic check) **and** have a complete cost (coverage 20/20), lines 2 + check and 1 + check, it is the cheapest: 0.00039 vs 0.2002 USD per question (review A, finding 1).
 - Without the check, line 2 alone is not acceptable for a customer: 0 of 20 wrong does not bound the error rate (up to 16.1 %, see [`analysis.md`](analysis.md)).
 - Line 6b (our TD 2 rule) gives the same 20 of 20 but costs more in what is known (0.00069 USD per question, coverage 29/39) and its total is N/A because of dots-3.
 - At scale (Cost method, 20 people × 10 requests × 20 days × 12 months = 48,000 requests): 48,000 × 0.00039241 = **18.84 USD per year** API equivalent. Real spend in TD 1: 0 (free plans, `cost_native` 0 or empty).
