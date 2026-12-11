@@ -30,8 +30,18 @@ Ce dépôt contient le travail du sous-groupe pour les trois TD du cours Next Ge
 │       ├── review-1.md  review par le binôme A
 │       ├── review-2.md  review par le binôme B
 │       └── ...
-├── td3/                 TD3 (11/12)
-│   └── README.md
+├── td3/                 TD3 (11/12) : chiffrer et décider
+│   ├── README.md
+│   ├── day-prices.csv           prix du jour datés et sourcés (02/12/2026)
+│   ├── traces-day-model.csv     traces du modèle du jour (replay), aussi en .jsonl
+│   ├── modified-case-en.md      énoncé du cas modifié
+│   ├── A-costs/                 binôme A : tableau des six configurations (Step 1)
+│   ├── B-decision/              script de calcul (décision, bascule, cas modifié)
+│   ├── decision.md              binôme B : cas d'usage, E, A, recommandation (Step 2)
+│   ├── analysis.md              binôme C : point de bascule, intervalle, limites (Step 3)
+│   ├── review-A.md, review-B.md, review-C.md   reviews croisées (Step 4)
+│   ├── modified-case.md         cas modifié, avec modified-case-table.csv (Step 5)
+│   └── slide3-sources.md        sources des chiffres de la slide 3 (Step 6)
 └── reports/
     ├── td1.md
     ├── td2.md
